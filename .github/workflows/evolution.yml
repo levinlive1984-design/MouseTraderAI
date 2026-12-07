@@ -1,0 +1,59 @@
+name: MouseTrader Champion Evolution
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/evolution.yml', 'evolution/config.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: mousetrader-evolution
+  cancel-in-progress: false
+jobs:
+  evolve:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check configuration and selection tests
+        run: node --test tests/evolution.test.js
+      - name: Train, validate and persist up to four checkpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'mousetrader-evolution[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          started=$SECONDS
+          for chunk in 1 2 3 4; do
+            git fetch origin main
+            git merge --ff-only origin/main
+            node tools/evolution.mjs
+            # Quality calibration is isolated from selection and never trains weights.
+            node tools/adaptive-confidence.mjs || echo "ACE generation failed; radar will reject stale score" >&2
+            git add evolution/status.json brains/
+            if ! git diff --cached --quiet; then
+              git commit -m 'MouseTrader: save verified evolution checkpoint'
+              git push origin HEAD:main
+            fi
+            if [ "$(node tools/evolution.mjs --status)" != continue ]; then break; fi
+            if [ "$((SECONDS-started))" -ge 1200 ]; then break; fi
+          done
+      - name: Dispatch next bounded job only when allowed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(node tools/evolution.mjs --status)" = continue ]; then
+            for attempt in 1 2 3; do
+              if gh workflow run evolution.yml --ref main; then exit 0; fi
+              sleep 10
+            done
+            echo 'Handoff failed; watchdog will attempt recovery.' >&2
+            exit 1
+          fi
