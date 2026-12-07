@@ -1,0 +1,42 @@
+Local verification — 2026-12-07
+Node: 40/40 tests PASS (including ACE and MCP adapter).
+Actual G075-B frozen calibration: train 408, validation 331, scored 248, ranking gate FAIL (no high group).
+Chromium: 1366x900, 390x844 actual app scripts, fixture HTTP/storage transport. Matching calibration and stale rejection PASS. No page JS errors; no horizontal overflow.
+The exact original training policy and data files unchanged. No remote deployment, live Pionex network test, third-stage exam, or actual MCP integration.
+{
+  "model": "G075-B",
+  "train": 408,
+  "validation": {
+    "passed": false,
+    "groups": [
+      {
+        "name": "0–49",
+        "n": 148,
+        "meanR": 0.05184266579178731,
+        "lowerR": -0.07938213258160262,
+        "win": 60.13513513513514,
+        "pf": 1.1274269595031492
+      },
+      {
+        "name": "50–69",
+        "n": 100,
+        "meanR": 0.2087748492857979,
+        "lowerR": 0.04359907481152123,
+        "win": 59,
+        "pf": 1.5831900908605803
+      },
+      {
+        "name": "70–100",
+        "n": 0,
+        "meanR": null,
+        "lowerR": null,
+        "win": null,
+        "pf": null
+      }
+    ],
+    "total": 331,
+    "scored": 248,
+    "reason": "insufficient-or-not-ordered",
+    "independentExam": false
+  }
+}

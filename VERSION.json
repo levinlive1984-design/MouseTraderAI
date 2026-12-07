@@ -1,0 +1,15 @@
+{
+  "name": "MouseTrader AI",
+  "version": "0.3.6",
+  "releaseDate": "2026-12-08",
+  "baseVersion": "0.3.5",
+  "status": "repository-recovery",
+  "upstreamCommit": "9285486e2e31d41c1f12bb40fc7529d466a00fab",
+  "upstreamEngineBlob": "f62fe73e3ad9ab23d2224ba9dc280772147d4bf8",
+  "validation": "See UPDATE-v0.3.6.md",
+  "changes": [
+    "Restore byte-identical G075-B champion and G100 history; next generation G101.",
+    "Pause cloud training until authorized deployment and explicit restart.",
+    "Remove retired account dependency from optional MCP adapter and engine repair path; retain pinned engine and model identity."
+  ]
+}
