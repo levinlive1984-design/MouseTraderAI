@@ -421,6 +421,6 @@
     "slip": 0.0003,
     "method": "zero account features; fixed initial SL/TP; 30 closed 4H bars max; stop-first on same bar; no overlapping trades; 1.645 standard-error penalty (heuristic, not calibrated CI)",
     "selectionReusedValidation": true,
-    "generatedAt": "2026-12-07T11:16:59.180Z"
+    "generatedAt": "2026-12-07T16:40:29.717Z"
   }
 }
