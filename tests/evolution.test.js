@@ -1,0 +1,6 @@
+const t=require('node:test'),a=require('node:assert/strict'),C=require('../js/champion.js');
+const good={ret:60,win:46,pf:1.6,maxDD:18,n:400,bullNet:100,bearNet:200};
+t('all seven gates must pass; zero or unknown invalid',()=>{a.equal(C.gates(good).every(x=>x.pass),true);for(const [k,v] of Object.entries({ret:49,win:44,pf:1.49,maxDD:21,n:299,bullNet:0,bearNet:-1})){a.equal(C.gates({...good,[k]:v}).filter(x=>x.pass).length,6);}a.equal(C.gates({...good,pf:null})[2].pass,false)});
+t('eligible candidate outranks even a high-return failed candidate; ties preserve champion',()=>{const old={id:'old',metrics:{...good,maxDD:50,ret:1000}},next={id:'new',metrics:good};a.equal(C.better(next,old),true);a.equal(C.better(old,next),false);a.equal(C.better({...next,id:'tie'},next),false)});
+t('bull and bear partition by entry time with no overlap',()=>{const x=C.splitTrades([{entryTime:Date.parse('2021-11-07'),net:10},{entryTime:Date.parse('2021-11-08'),net:-3}]);a.deepEqual(x,{bullNet:10,bearNet:-3,bullN:1,bearN:1})});
+t('seed distinct across generations and mouse type',()=>{a.equal(new Set(Array.from({length:30},(_,i)=>C.seed(123,Math.floor(i/3)+1,i%3))).size,30);a.equal(C.seed(123,1,0),C.seed(123,1,0))});

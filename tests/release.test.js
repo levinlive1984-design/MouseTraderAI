@@ -1,0 +1,5 @@
+const test=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),M=require('../js/market.js');
+const input=require('../data/BTCUSD_4H.json');
+test('bundled real file has full continuous coverage',()=>{const b=M.validate(input);a.equal(input.source,'bitstamp');a.equal(b.length,32719);a.equal(b[0].t,Date.parse('2012-01-01'));a.equal(b.at(-1).t,Date.parse('2026-12-06T00:00:00Z'));a.ok(M.coverage(b).fullTrain&&M.coverage(b).fullValidation);});
+test('release contains no production synthetic generator, manual engine button or demo button',()=>{let h=fs.readFileSync('index.html','utf8'),s=fs.readFileSync('js/app.js','utf8');a.doesNotMatch(h,/id="(?:demo|loadEngine)"/);a.doesNotMatch(s,/M\.demo\(|function loadEngine\(/);a.equal(M.demo,undefined);a.match(h,/data\/BTCUSD_4H\.js/);});
+test('prefix verification retains only unchanged history',()=>{const b=M.validate(input),pre=b.slice(0,-2);a.ok(M.isPrefix(pre,b));a.ok(!M.isPrefix(b,pre));a.ok(!M.isPrefix([{...pre[0],v:pre[0].v+1}],b));a.equal(M.matchesFingerprint(b,M.fingerprint(pre)),true);a.equal(M.matchesFingerprint(b,'00000000-10'),false);});

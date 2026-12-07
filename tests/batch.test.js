@@ -1,0 +1,2 @@
+const test=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs');
+test('batch control supports default 100 and guarded custom integer input',()=>{const html=fs.readFileSync('index.html','utf8'),app=fs.readFileSync('js/app.js','utf8');a.match(html,/id="trainRounds"[^>]*value="100"/);a.match(app,/Number\.isInteger\(n\)/);a.match(app,/start\(n\)/);a.doesNotMatch(app,/multiRun'\)\.onclick=\(\)=>start\(10\)/);});
