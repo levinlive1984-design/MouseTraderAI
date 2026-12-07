@@ -1,0 +1,10 @@
+{
+  "enabled": false,
+  "roundsPerGeneration": 500,
+  "roundsPerCheckpoint": 25,
+  "maxGenerations": 250,
+  "maxComputeHours": 48,
+  "seed": 20261206,
+  "fee": 0.001,
+  "slip": 0.0003
+}
