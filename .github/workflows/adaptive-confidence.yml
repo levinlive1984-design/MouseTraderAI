@@ -1,0 +1,30 @@
+name: MouseTrader Adaptive Confidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mousetrader-evolution
+  cancel-in-progress: false
+jobs:
+  calibrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/adaptive-confidence.test.js
+      - run: node tools/adaptive-confidence.mjs --force
+      - name: Publish matching calibration only
+        run: |
+          git config user.name 'mousetrader-confidence[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add brains/adaptive-confidence.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'MouseTrader: update adaptive confidence calibration'
+            git push origin HEAD:main
+          fi
