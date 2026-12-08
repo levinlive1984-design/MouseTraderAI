@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "roundsPerGeneration": 500,
   "roundsPerCheckpoint": 25,
   "maxGenerations": 250,
