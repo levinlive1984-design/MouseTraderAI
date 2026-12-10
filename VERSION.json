@@ -1,9 +1,9 @@
 {
   "name": "MouseTrader AI",
-  "version": "0.4.7",
+  "version": "0.4.8",
   "releaseDate": "2026-12-10",
   "role": "github-observer",
   "status": "partial-acceptance",
   "storage": "brains/",
-  "feature": "seven-expert-learning"
+  "feature": "read-only-result-dashboard"
 }
