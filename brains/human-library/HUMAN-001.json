@@ -1,0 +1,72 @@
+{
+  "id": "HUMAN-001",
+  "version": "0.2.0",
+  "kind": "human-technology-lesson",
+  "title": "掃底齊・最低頂齊突破・回落・對數斐波止盈",
+  "side": "long",
+  "status": "research-only-not-connected-to-training",
+  "source": "使用者 2026-12-11 三張圖片、文字與追加止損／止盈／不確定性規則；保留原頂底齊定義",
+  "rules": {
+    "bottomSweep": "先掃已確認底齊",
+    "breakout": "快速反彈，收盤嚴格大於下跌段最後最低的有效頂齊；齊平與單純影線突破無效",
+    "pullback": "突破後優先觀察原底齊附近；可能未到即拉升，不能強制等待或追價。回落不是自動入場。",
+    "targetFormula": "P0 * (P1 / P0) ** r",
+    "target1": 1.236,
+    "target2": [
+      1.5,
+      1.618
+    ],
+    "entry": "自主選擇；底齊附近是優先觀察區而非必須入場或必須到達。",
+    "stopLoss": "Fib 0 最低點。",
+    "anchorSelection": "P0 研究實作為掃蕩至有效突破期間的最低價；P1 仍須明確提供，不等同於頂齊水平。歷史研究暫用來源頂齊 K 的最高價，非已確認的使用者規則。",
+    "targetSelection": "同一結構 Fib 0 確立後、當前決策已收盤前，未碰 1.236 則目標為 1.236；曾碰則下一個候選目標為 1.5–1.618；不是必達。",
+    "uncertainty": "可能提前拉升、未碰 TP1、碰 TP1 後未達 TP2、止損或未決；不設預定勝率，不把形態當成功標籤。"
+  },
+  "researchParameters": {
+    "alignmentTolerance": 0.00015,
+    "confirmationBars": 3,
+    "structureBars": 60,
+    "rapidBars": 5,
+    "notes": "前兩項沿用歷史規則；後兩項為研究暫值，非使用者確定值。掃底暫以影線低於底齊；當根不算突破，後續收盤突破；回落暫以第一根收盤較前根低表示，不構成進場。頂齊暫限於底齊後已確認、未被收盤突破且位於結構窗內的最低頂齊。 回落附近暫以底齊 ±1% 範圍內的 K 線最低價判定；非使用者確定值。研究觀察10根、假設試驗20根僅供驗收。",
+    "pullbackTolerance": 0.01
+  },
+  "reference": {
+    "symbol": "MUX",
+    "timeframe": "1D",
+    "p0": 549.44,
+    "p1": 723.88,
+    "tp1": 772.55,
+    "tp2": [
+      830.88,
+      858.36
+    ]
+  },
+  "integration": {
+    "module": "HUMAN-001.js",
+    "api": [
+      "levels(closedBars, params)",
+      "scan(closedBars, params)",
+      "fib(p0, p1)",
+      "breakouts(closedBars, params)",
+      "plan(closedBars, setup, decisionIndex, {p1,pullbackTolerance})",
+      "review(closedBars, plan, {through})"
+    ],
+    "automaticTraining": false,
+    "reason": "現有29動作不支援直接指定價位；本版為可執行教材及假設結果評估，尚未接入學習、交易與正式同步。"
+  },
+  "learningPolicy": {
+    "mandatoryAction": false,
+    "guaranteedOutcome": false,
+    "fixedSuccessProbability": null,
+    "reward": "禁止只因符合形態即獎勵。未來整合應以實際扣除成本後的交易結果及原七項能力衡量，不把示範當成必須模仿的答案。",
+    "outcomes": [
+      "target-touched",
+      "target-zone-touched",
+      "stop",
+      "ambiguous",
+      "unresolved",
+      "no-entry"
+    ],
+    "unknownIntrabarOrder": "同根止盈與止損均觸及則 ambiguous，不算勝；Fib0 錨點當根觸及目標但先後不明也不確定。"
+  }
+}

@@ -1,0 +1,11 @@
+const test=require('node:test'),a=require('node:assert/strict');const H=require('../brains/human-library/HUMAN-001.js');
+const b=(o,h,l,c)=>({o,h,l,c});
+const p={alignmentTolerance:.00015,confirmationBars:3,structureBars:30,rapidBars:5};
+const seq=[b(105,110,100,101),b(101,106,100,105),b(105,112,104,111),b(111,113,106,107),b(107,108,102,103),b(103,104,98,99),b(99,108,98,106),b(106,112,105,111),b(111,115,110,114),b(114,114,108,109)];
+test('logarithmic targets reproduce reference',()=>{const r=H.fib(549.44,723.88);a.equal(r.tp1.toFixed(2),'772.55');a.equal(r.tp2[0].toFixed(2),'830.88');a.equal(r.tp2[1].toFixed(2),'858.36');});
+test('bottom/top require subsequent strict close confirmation',()=>{const levels=H.levels(seq.slice(0,5),p);a.ok(levels.some(x=>x.kind==='bottom'&&x.price===101&&x.confirmedAt===2));a.ok(levels.some(x=>x.kind==='top'&&x.price===111&&x.confirmedAt===4));a.ok(!H.levels(seq.slice(0,4),p).some(x=>x.kind==='top'));});
+test('sweep, strict close breakout and later pullback in order',()=>{const r=H.scan(seq,p);a.equal(r.length,1);a.equal(r[0].sweepIndex,5);a.equal(r[0].breakIndex,8);a.equal(r[0].pullbackIndex,9);a.equal(r[0].entryConfirmed,false);a.equal(r[0].stopLoss,null);});
+test('equal top or wick-only break does not count',()=>{const s=seq.slice(0,8).concat(b(111,120,108,111),b(111,112,106,109));a.equal(H.scan(s,p).length,0);});
+test('no lookahead: historical outputs never change with later bars',()=>{const all=H.scan(seq,p);for(let i=1;i<=seq.length;i++)a.deepEqual(H.scan(seq.slice(0,i),p),all.filter(x=>x.pullbackIndex<i));});
+test('no automatic setup when rapid window expires',()=>{a.equal(H.scan(seq,{...p,rapidBars:2}).length,0);});
+test('invalid anchors rejected',()=>{a.throws(()=>H.fib(10,9));});

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "human-technology-library",
+  "lessons": [
+    {
+      "id": "HUMAN-001",
+      "version": "0.2.0",
+      "metadata": {
+        "file": "HUMAN-001.json",
+        "sha256": "f01262597a8e70857589f54f1b5f70eb3b76807dd4b8c23224bb39618b62e3a8"
+      },
+      "module": {
+        "file": "HUMAN-001.js",
+        "sha256": "daf6686b868a8f186de80f322d8e2a6adcc5e92cccf82a2070921772ee3ec1c4"
+      }
+    }
+  ]
+}
